@@ -38,6 +38,7 @@ add_executable(cn105_tests
     test_frame_parser.cpp
     test_protocol.cpp
     test_setpoint_persistence.cpp
+    test_remote_temp_as_current.cpp
 )
 
 target_link_libraries(cn105_tests
