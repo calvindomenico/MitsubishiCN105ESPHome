@@ -17,6 +17,13 @@ void CN105Climate::sendFirstConnectionPacket() {
 
         // Choix du mode de handshake: standard (0x5A) ou installateur (0x5B)
         packet[1] = this->installer_mode_effective_ ? 0x5B : 0x5A;
+        // Issue #499: the installer connect requires payload byte 0xC9 (not the
+        // standard 0xCA). Captures from a real PAC-US444CN-1 tool and from an ESP
+        // on an MSZ-FX unit show 0xCA gets NO reply, while 0xC9 yields a 0x7B
+        // installer-connect success. Standard (0x5A) connect keeps 0xCA.
+        if (this->installer_mode_effective_) {
+            packet[5] = 0xC9;
+        }
         // CONNECT a un checksum pré-calculé dans la constante; si on modifie l'octet commande, on doit le recalculer.
         packet[CONNECT_LEN - 1] = checkSum(packet, CONNECT_LEN - 1);
 
